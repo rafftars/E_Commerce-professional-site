@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /*?*page=admin
+Disallow: /*?*page=my-account
+Disallow: /*?*page=cart
+Disallow: /*?*page=checkout
+Disallow: /*?*page=login
+Disallow: /*?*page=register
+Disallow: /*?*filter=

@@ -1,0 +1,162 @@
+================================================================
+ Ecommerce- COMPLETE SETUP GUIDE (XAMPP + HOSTINGER)
+ Core PHP + MySQL + Bootstrap 5 | Beginner-friendly
+ Bina htaccess | Auto-install | ?page= URLs
+================================================================
+
+REQUIREMENTS
+------------
+- XAMPP (PHP 8.0+, Apache, MySQL)
+- Koi framework nahi, koi htaccess nahi, koi composer nahi
+- Poora project EK folder hai - copy karo aur chal pada
+
+================================================================
+ PART 1: XAMPP PAR CHALANA (5 MINUTE)
+================================================================
+1) PROJECT COPY KAREIN
+   Poora folder copy kar ke yahan rakhein:
+       D:\xamp\htdocs\munem
+   (folder ke andar seedha index.php ho - folder ke andar
+    folder na ho)
+
+2) APACHE + MySQL START
+   XAMPP Control Panel -> Apache "Start" + MySQL "Start"
+
+3) DATABASE BANAYEIN (sirf naam - import ki zaroorat NAHI!)
+   - Browser: http://localhost/phpmyadmin
+   - "New" par click -> Database name: nura_store -> "Create"
+   BAS! Tables site khud bana legi (auto-install).
+
+4) config.php ME 3 LINES (includes/config.php)
+   File ke DATABASE section me "XAMPP LOCAL MODE" wali 4 lines
+   uncomment kar dein (LIVE wali 4 lines comment kar
+   dein) - file me instructions likhi hain:
+       define('DB_HOST', '127.0.0.1');
+       define('DB_NAME', 'nura_store');
+       define('DB_USER', 'root');
+       define('DB_PASS', '');
+   (aur ENVIRONMENT 'development' kar dein - testing aasan)
+
+5) SITE KHOLEIN
+   http://localhost/munem
+   Pehli visit par auto-install ho jayega (tables + demo data).
+   BASE_URL bhi '/munem' hona chahiye (config.php me).
+
+DEFAULT LOGINS
+--------------
+ADMIN PANEL:  http://localhost/munem/?page=admin
+              username: admin  |  password: admin123
+DEMO CUSTOMER: ayesha@example.com  |  123456
+(LIVE SITE PAR FORAN PASSWORD CHANGE KAREIN!)
+
+================================================================
+ PART 2: HOSTINGER PAR LIVE KARNA (asli guide)
+================================================================
+Poora step-by-step HOSTINGER-DEPLOY.txt me hai (same folder).
+SHORT VERSION:
+    1) hPanel -> PHP Configuration -> 8.1
+    2) hPanel -> Databases -> Create (naam/user/pass note karein)
+    3) includes/config.php me LIVE wali 3 DB lines bharein
+    4) Poora folder public_html me upload (zip -> extract)
+    5) Site kholen - auto-install khud ho jayega
+    6) SSL install + Force HTTPS on
+    7) Admin password change
+
+================================================================
+ FEATURES CHECKLIST (sab pehle jaisa hi hai)
+================================================================
+URLS (naya system - ?page= style, har hosting par chalta hai):
+    /                                Home
+    /?page=shop                      Shop (search/filters/pagination)
+    /?page=product&slug=xyz          Product detail (reviews+stars)
+    /?page=category&slug=serums      Category page
+    /?page=cart                      Shopping cart
+    /?page=checkout                  Checkout (COD + Bank Transfer)
+    /?page=order-success&order=NS    Order confirmation
+    /?page=track-order               Order tracking
+    /?page=login  /?page=register    Customer auth
+    /?page=my-account                Profile, orders, password
+    /?page=receipt&orderNo=NSxxx     Receipt + payment slip upload
+    /?page=contact  /?page=about     Static pages
+    /?page=admin                     Admin panel
+    /sitemap.php                     SEO sitemap
+
+UI - SWEET ALERTS + EQUALIZER (white & pink theme, same as before):
+    - Har action par pink SweetAlert (save/delete/cart/checkout...)
+    - Delete/Reject/Logout se pehle pink confirm dialog
+    - Har page-load par EQUALIZER overlay (real image loading tak)
+    - Login ke baad 3-second BOOT SCREEN + progress bar
+      ("Downloading pages... Waiting for setup...")
+    - Files: assets/css/sweetalert.css + assets/js/sweetalert.js
+
+REVIEWS & RATINGS:
+    - Customers star rating + review (Verified Purchase badge)
+    - Admin fake/featured reviews bhi add kar sakta hai
+    - Admin approve/hide/delete (pending count badge)
+    - Product JSON-LD me aggregateRating (Google rich results)
+
+BANNERS:
+    - Admin -> Banners: hero slider images, headings, buttons,
+      sort order, hide/show - sab manage hota hai
+
+SECURITY (hacker-proof, detail DEPLOY.txt me):
+    - Single index.php router + PAGE WHITELIST (URL injection nahi)
+    - Har include file me NURA guard (direct access = 403)
+    - Har sensitive folder me guard index.php (listing band)
+    - Receipts super-secure ".php guard-file" storage
+    - CSRF token har POST par, PDO prepared har query par,
+      e() escaping har output par, bcrypt passwords,
+      login throttling, upload MIME validation, secret log names
+    - Admin panel har page par require_admin()
+
+ADMIN PANEL:
+    Dashboard | Products | Categories | Banners | Orders |
+    Payments (slip approve/reject) | Customers | Reviews |
+    Messages | Settings
+
+================================================================
+ FILE STRUCTURE (beginner map)
+================================================================
+munem/
+  index.php            <- MAIN FILE: $pages list (URL -> file),
+                          session, CSRF check, 404 handling
+  robots.txt           <- search engines ke liye (static)
+  sitemap.php          <- SEO sitemap (Google me submit karein)
+  includes/
+    config.php         <- SIRF IS FILE ME DATABASE DETAILS
+    database.php       <- PDO connection + AUTO-INSTALLER
+    functions.php      <- url(), money(), cart, upload helpers
+    auth.php           <- login/logout/permissions/throttling
+  pages/               <- storefront pages (home, shop, product...)
+  admin/               <- admin panel pages
+  assets/              <- css, js, fonts, images
+  uploads/             <- products, categories, receipts (secure)
+  database/
+    schema-mysql.php   <- MySQL schema + demo data (guarded)
+    schema-sqlite.php  <- sqlite quick-test schema (guarded)
+  storage/             <- logs (secret naam) + sqlite (testing)
+  DEPLOY.txt <- live deployment guide
+  SETUP-GUIDE.txt      <- ye file
+
+NAYA PAGE KAISE ADD KAREIN (beginner example):
+    1) pages/about-us.php banao (kisi page ko copy kar ke)
+    2) index.php ki $pages list me add karo:
+           'about-us' => 'pages/about-us.php',
+    3) Link: url('about-us')  ->  /?page=about-us
+    BAS!
+
+================================================================
+ TROUBLESHOOTING
+================================================================
+XAMPP:
+- "Unknown database nura_store": phpMyAdmin me DB banao (Step 3)
+- Auto-install dobara chalana ho: database khali kar dein ya
+  storage/nura_store.sqlite (sqlite mode) delete karein
+- Images nahi dikhi: uploads/ folder permissions check
+- 404 har page par: http://localhost/munem POORA likha ho aur
+  BASE_URL '/munem' ho
+
+
+- Har masle ke liye DEPLOY.txt ke QUICK FIXES section
+  me jawab hai (DB lines, permissions, error logs location)
+================================================================
